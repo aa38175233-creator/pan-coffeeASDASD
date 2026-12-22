@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>泮咖啡 PAN COFFEE｜高雄左營蓮池潭畔純白工業風湖景咖啡館</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts: Noto Sans TC & Noto Serif TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- 溫暖咖啡色系、米白與奶茶色基調，結合純白工業風與湖景採光 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: '#4A3525',
+                        brown: '#7A5438',
+                        cream: '#FBF7F0',
+                        milktea: '#D7C2A8',
+                        orange: {
+                            DEFAULT: '#D97724',
+                            light: '#E68A3E',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-lightbox {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-cream text-coffee font-sans antialiased selection:bg-orange selection:text-white">
+
+    <!-- 頂部固定導覽列 -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-milktea/50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-coffee text-white flex items-center justify-center shadow-md group-hover:bg-orange transition-colors">
+                        <i class="fa-solid fa-mug-hot text-lg"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-xl tracking-wide text-coffee leading-tight">泮咖啡</span>
+                        <span class="text-[11px] font-medium tracking-[0.22em] text-brown uppercase">PAN COFFEE</span>
+                    </div>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#home" class="text-sm font-medium text-coffee hover:text-orange transition-colors">首頁</a>
+                    <a href="#about" class="text-sm font-medium text-coffee hover:text-orange transition-colors">品牌介紹</a>
+                    <a href="#gallery" class="text-sm font-medium text-coffee hover:text-orange transition-colors">湖景空間</a>
+                    <a href="#menu" class="text-sm font-medium text-coffee hover:text-orange transition-colors">菜單精選</a>
+                    <a href="#news" class="text-sm font-medium text-coffee hover:text-orange transition-colors">最新消息</a>
+                    <a href="#contact" class="px-5 py-2.5 rounded-full bg-orange hover:bg-orange-light text-white text-sm font-medium shadow-md transition-all">聯絡與交通</a>
+                </nav>
+
+                <button id="mobile-menu-btn" type="button" aria-label="開啟選單" class="lg:hidden p-2.5 rounded-xl text-coffee hover:bg-milktea/30 transition-colors">
+                    <i id="menu-icon-open" class="fa-solid fa-bars text-xl"></i>
+                    <i id="menu-icon-close" class="fa-solid fa-xmark text-xl hidden"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 手機版漢堡選單 -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-milktea/50 shadow-lg">
+            <div class="px-4 pt-3 pb-5 space-y-1.5">
+                <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-coffee hover:bg-cream hover:text-orange transition-colors">首頁</a>
+                <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-coffee hover:bg-cream hover:text-orange transition-colors">品牌介紹</a>
+                <a href="#gallery" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-coffee hover:bg-cream hover:text-orange transition-colors">湖景空間</a>
+                <a href="#menu" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-coffee hover:bg-cream hover:text-orange transition-colors">菜單精選</a>
+                <a href="#news" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-coffee hover:bg-cream hover:text-orange transition-colors">最新消息</a>
+                <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium bg-orange text-white text-center shadow-sm mt-2">聯絡與交通</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 首頁 Hero 區塊 -->
+    <section id="home" class="relative pt-20">
+        <div class="relative min-h-[82vh] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1920&q=80"
+                     alt="泮咖啡純白工業風落地窗與明亮用餐空間"
+                     onerror="this.src='https://placehold.co/1920x1080/4A3525/FBF7F0?text=PAN+COFFEE'"
+                     class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-b from-coffee/75 via-coffee/50 to-coffee/80"></div>
+            </div>
+
+            <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/40 text-white text-xs sm:text-sm tracking-wide font-medium mb-6">
+                    <span class="flex items-center gap-1 text-orange-light">
+                        <i class="fa-solid fa-star"></i> 4.5 星好評
+                    </span>
+                    <span class="text-white/85">（逾 3,700 則評論）</span>
+                    <span class="hidden sm:inline text-white/50">•</span>
+                    <span>不另收服務費</span>
+                    <span class="hidden sm:inline text-white/50">•</span>
+                    <span class="flex items-center gap-1">
+                        <i class="fa-solid fa-location-dot text-orange-light"></i> 高雄左營蓮池潭畔
+                    </span>
+                </div>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-wide mb-6">
+                    蓮池潭畔的純白工業風<br class="sm:hidden">湖景餐桌與咖啡時光
+                </h1>
+                <p class="text-white/90 text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+                    純白工業風建築搭配四面大面落地窗，將蓮池潭波光與綠意引入室內。從爐烤松阪豬鑄鐵鍋烘蛋、泮黃金乳酪鬆餅加蜂蜜、海鮮義大利麵到黑糖舒芙蕾蓋奶茶，陪伴您與親友展開悠閒聚餐。
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#menu" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-orange hover:bg-orange-light text-white font-medium shadow-lg transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-utensils"></i> 探索菜單精選
+                    </a>
+                    <a href="#gallery" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/70 text-white font-medium transition-all flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-images"></i> 欣賞湖景空間
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 三大亮點快速卡片 -->
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 relative z-20 pb-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <a href="#menu" class="group bg-white rounded-3xl p-6 shadow-lg border border-milktea/40 hover:border-orange hover:-translate-y-1 transition-all flex items-center gap-5">
+                    <div class="w-14 h-14 rounded-2xl bg-orange/15 text-orange flex items-center justify-center text-2xl shrink-0 group-hover:bg-orange group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-fire-burner"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif font-bold text-lg text-coffee">人氣招牌餐飲</h3>
+                        <p class="text-sm text-brown mt-0.5">鑄鐵鍋烘蛋、乳酪鬆餅、蓋奶茶</p>
+                    </div>
+                </a>
+                <a href="#gallery" class="group bg-white rounded-3xl p-6 shadow-lg border border-milktea/40 hover:border-orange hover:-translate-y-1 transition-all flex items-center gap-5">
+                    <div class="w-14 h-14 rounded-2xl bg-brown/15 text-brown flex items-center justify-center text-2xl shrink-0 group-hover:bg-brown group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-water"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif font-bold text-lg text-coffee">四面落地窗湖景</h3>
+                        <p class="text-sm text-brown mt-0.5">純白工業風空間望向蓮池潭</p>
+                    </div>
+                </a>
+                <a href="#contact" class="group bg-white rounded-3xl p-6 shadow-lg border border-milktea/40 hover:border-orange hover:-translate-y-1 transition-all flex items-center gap-5">
+                    <div class="w-14 h-14 rounded-2xl bg-coffee/10 text-coffee flex items-center justify-center text-2xl shrink-0 group-hover:bg-coffee group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-square-parking"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif font-bold text-lg text-coffee">$200–400・免服務費</h3>
+                        <p class="text-sm text-brown mt-0.5">鄰近元帝廟停車場好停車</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 品牌介紹 -->
+    <section id="about" class="py-20 md:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <div class="lg:col-span-6 relative">
+                    <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white w-11/12 sm:w-4/5">
+                        <img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?auto=format&fit=crop&w=900&q=80"
+                             alt="純白工業風搭配落地窗採光空間"
+                             onerror="this.src='https://placehold.co/800x900/FFFFFF/4A3525?text=White+Industrial+Space'"
+                             class="w-full h-[380px] sm:h-[460px] object-cover">
+                    </div>
+                    <div class="absolute -bottom-8 right-0 w-1/2 sm:w-3/5 rounded-3xl overflow-hidden shadow-2xl border-4 border-cream bg-white">
+                        <img src="https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=700&q=80"
+                             alt="泮黃金乳酪鬆餅加蜂蜜"
+                             onerror="this.src='https://placehold.co/600x450/D7C2A8/4A3525?text=Golden+Waffle'"
+                             class="w-full h-44 sm:h-56 object-cover">
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 pt-12 lg:pt-0">
+                    <p class="text-orange font-medium tracking-[0.2em] text-sm uppercase mb-3">About PAN COFFEE</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coffee mb-6 leading-snug">
+                        純白工業風建築遇見蓮池潭，<br>散步賞景後的療癒餐桌
+                    </h2>
+                    <p class="text-brown leading-relaxed mb-5">
+                        坐落於高雄市左營區中南里蓮潭路 176 號的「泮咖啡 PAN COFFEE」，以俐落純白工業風建築結合四面大片落地窗，讓陽光與蓮池潭水色、綠樹映入室內。寬敞明亮的桌距與舒適座位，非常適合家庭聚餐、朋友約會或造訪蓮池潭周邊景點後歇腳休憩。
+                    </p>
+                    <p class="text-brown leading-relaxed mb-8">
+                        累積 4.5 星好評與逾 3,700 則真實分享，全店不另收服務費、平均每人消費約 $200–400。無論是份量十足的爐烤松阪豬鑄鐵鍋烘蛋、丁丁丁骨豬排、海鮮義大利麵，或是午茶必點的黑糖舒芙蕾蓋奶茶、泮黃金乳酪鬆餅加蜂蜜與巴斯克蛋糕，都能滿足不同味蕾。
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-4 border-t border-milktea pt-7">
+                        <div class="text-center sm:text-left">
+                            <div class="text-orange text-2xl mb-1 font-serif font-bold">4.5 ★</div>
+                            <p class="font-bold text-sm text-coffee">逾 3,700 則好評</p>
+                            <p class="text-xs text-brown mt-0.5">不另收服務費</p>
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <div class="text-orange text-2xl mb-1 font-serif font-bold">$200–400</div>
+                            <p class="font-bold text-sm text-coffee">平均每人消費</p>
+                            <p class="text-xs text-brown mt-0.5">主餐、鬆餅與特調</p>
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <div class="text-orange text-2xl mb-1 font-serif font-bold">11:00–20:00</div>
+                            <p class="font-bold text-sm text-coffee">每日營業時間</p>
+                            <p class="text-xs text-brown mt-0.5">近元帝廟停車場</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 湖景空間寫真 -->
+    <section id="gallery" class="py-20 md:py-28 bg-white border-y border-milktea/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <p class="text-orange font-medium tracking-[0.2em] text-sm uppercase mb-3">Lakeside & Industrial Space</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coffee mb-4">湖景空間</h2>
+                <p class="text-brown text-sm sm:text-base">點擊任一照片放大瀏覽，感受純白工業風結構、四面落地窗與蓮池潭湖畔的明亮氛圍。</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <div class="gallery-item group relative overflow-hidden rounded-2xl shadow-md cursor-pointer aspect-[4/3] border border-milktea/30"
+                     data-caption="純白工業風挑高天花板與簡約桌椅配置，明亮通透適合多人聚餐。">
+                    <img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7PUYP0JkWtTO3llkY1HOfUju6EXSsRm5P--9-QAoiHpY8DAIkJKZb6svf3tODZe64MX-TcqDpNzRB1P94PvMhiY-8K7p2Ug9g4dKFDbD-c5M-cKbdCsrjlQHjsXrM7nCNimARvh3TYE-fv=w196-h140-n-k-no-nu"
+                         alt="純白工業風主用餐區"
+                         onerror="this.srchttps://lh3.googleusercontent.com/gps-cs-s/ALf8eb5aZRxnHQmoX5fY3_CoZ1YK-XhzD-RcJQgZGMsXwXvE6hHxXkbWXwCH82oMR09v50aD5suITcBOm9zD33JMNjUHOdKGw4XrIQ2OY4YSe45ve7JmyBJ8r8NM5f5Mh4_K988V8LM=s680-w680-h510-rw"
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-coffee/0 group-hover:bg-coffee/40 transition-colors flex items-center justify-center">
+                        <i class="fa-solid fa-magnifying-glass-plus text-white text-2xl opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                </div>
+
+                <div class="gallery-item group relative overflow-hidden rounded-2xl shadow-md cursor-pointer aspect-[4/3] border border-milktea/30"
+                     data-caption="四面大面落地窗正對湖畔水景與綠樹，白天自然光灑落格外舒心。">
+                    <img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4INOzP0eNcE2ruBLGG15XRS4zw2sm8lAS-DdGMWOLWdo6qySzCNFTjIvFmmpSoCHr_dJERYQS4dA3c4fN9ZHwTEhYuiy-XGCLy5OS0RKd0GlJybvLAQs8jIN3rV_hojhsiuEY4t4UB44A=w243-h203-n-k-no-nu"
+                         alt="大面落地窗與水景採光"
+                         onerror="this.src='https://placehold.co/800x600/FBF7F0/4A3525?text=Floor+to+Ceiling+Window'"
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-coffee/0 group-hover:bg-coffee/40 transition-colors flex items-center justify-center">
+                        <i class="fa-solid fa-magnifying-glass-plus text-white text-2xl opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                </div>
+
+                <div class="gallery-item group relative overflow-hidden rounded-2xl shadow-md cursor-pointer aspect-[4/3] border border-milktea/30"
+                     data-caption="蓮池潭畔平靜湖面與綠意相伴，散步前後都能享有放鬆節奏。">
+                    <img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb461nEXIHhKqXR8ESZke3CNmUk1G9dYXHvbqIPyX0qZPI-71XStuYxD0RgHNastoWVk2Uy7NvI7fNsTZ8omu_qVuK4mugwdRdkNqTCggL-Een1Gqp6L9Lb2uz4eFXqK9sNenZkmPIup4j3H=s680-w680-h510-rw"
+                         alt="蓮池潭畔湖景與綠意氛圍"
+                         onerror="this.src='https://placehold.co/800x600/FBF7F0/4A3525?text=Lotus+Pond+View'"
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-coffee/0 group-hover:bg-coffee/40 transition-colors flex items-center justify-center">
+                        <i class="fa-solid fa-magnifying-glass-plus text-white text-2xl opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                </div>
+
+                <div class="gallery-item group relative overflow-hidden rounded-2xl shadow-md cursor-pointer aspect-[4/3] border border-milktea/30"
+                     data-caption="純白吧台與咖啡萃取設備整齊陳列，現做飲品與餐點香氣四溢。">
+                    <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=900&q=80"
+                         alt="明亮純白吧台空間"
+                         onerror="this.src='https://placehold.co/800x600/FBF7F0/4A3525?text=Bright+Coffee+Bar'"
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-coffee/0 group-hover:bg-coffee/40 transition-colors flex items-center justify-center">
+                        <i class="fa-solid fa-magnifying-glass-plus text-white text-2xl opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                </div>
+
+                <div class="gallery-item group relative overflow-hidden rounded-2xl shadow-md cursor-pointer aspect-[4/3] border border-milktea/30"
+                     data-caption="寬敞座位區搭配溫暖木色與皮質座椅，久坐聊天或用餐都很自在。">
+                    <img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?auto=format&fit=crop&w=900&q=80"
+                         alt="寬敞明亮用餐座位區"
+                         onerror="this.src='https://placehold.co/800x600/FBF7F0/4A3525?text=Spacious+Seating'"
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-coffee/0 group-hover:bg-coffee/40 transition-colors flex items-center justify-center">
+                        <i class="fa-solid fa-magnifying-glass-plus text-white text-2xl opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                </div>
+
+                <div class="gallery-item group relative overflow-hidden rounded-2xl shadow-md cursor-pointer aspect-[4/3] border border-milktea/30"
+                     data-caption="午後陽光映照在桌角與咖啡杯上，營造低調溫潤的湖畔午茶時光。">
+                    <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=80"
+                         alt="午後湖畔午茶角落"
+                         onerror="this.src='https://placehold.co/800x600/FBF7F0/4A3525?text=Afternoon+Corner'"
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-coffee/0 group-hover:bg-coffee/40 transition-colors flex items-center justify-center">
+                        <i class="fa-solid fa-magnifying-glass-plus text-white text-2xl opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 菜單精選 -->
+    <section id="menu" class="py-20 md:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <p class="text-orange font-medium tracking-[0.2em] text-sm uppercase mb-3">Signature Menu</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coffee mb-4">菜單精選</h2>
+                <p class="text-brown text-sm sm:text-base">平均每人消費 NT$ 200–400，不另收服務費。依分類切換查看人氣主餐、鬆餅甜點與特色飲品。</p>
+            </div>
+
+            <!-- 分類篩選按鈕 -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button data-filter="all" class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-coffee text-white shadow-md">全部</button>
+                <button data-filter="main" class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-coffee border border-milktea hover:border-orange hover:text-orange">熱門主餐</button>
+                <button data-filter="dessert" class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-coffee border border-milktea hover:border-orange hover:text-orange">鬆餅甜點</button>
+                <button data-filter="drink" class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-coffee border border-milktea hover:border-orange hover:text-orange">蓋奶茶與咖啡</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- 爐烤松阪豬鑄鐵鍋烘蛋 -->
+                <article class="menu-item bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl border border-milktea/40 transition-all duration-300 flex flex-col" data-category="main">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=800&q=80"
+                             alt="爐烤松阪豬鑄鐵鍋烘蛋"
+                             onerror="this.src='https://placehold.co/800x600/7A5438/FBF7F0?text=Skillet+Egg'"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-orange text-white text-xs font-bold shadow-sm">人氣必點</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-bold text-lg text-coffee">爐烤松阪豬鑄鐵鍋烘蛋</h3>
+                            <span class="font-serif font-bold text-lg text-orange shrink-0">NT$ 320</span>
+                        </div>
+                        <p class="text-sm text-brown leading-relaxed">厚實鬆軟的鑄鐵鍋烘蛋搭配炙烤彈牙松阪豬，熱騰騰上桌香氣濃郁，附切片麵包增添飽足感。</p>
+                    </div>
+                </article>
+
+                <!-- 泮黃金乳酪鬆餅加蜂蜜 -->
+                <article class="menu-item bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl border border-milktea/40 transition-all duration-300 flex flex-col" data-category="dessert">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=800&q=80"
+                             alt="泮黃金乳酪鬆餅加蜂蜜"
+                             onerror="this.src='https://placehold.co/800x600/D97724/FBF7F0?text=Golden+Waffle'"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-orange text-white text-xs font-bold shadow-sm">人氣必點</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-bold text-lg text-coffee">泮黃金乳酪鬆餅加蜂蜜</h3>
+                            <span class="font-serif font-bold text-lg text-orange shrink-0">NT$ 220</span>
+                        </div>
+                        <p class="text-sm text-brown leading-relaxed">烤至金黃微酥的格子鬆餅融合乳酪香與滑順奶油，淋上清甜蜂蜜，湖畔午茶時光的人氣甜品。</p>
+                    </div>
+                </article>
+
+                <!-- 海鮮義大利麵 -->
+                <article class="menu-item bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl border border-milktea/40 transition-all duration-300 flex flex-col" data-category="main">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=800&q=80"
+                             alt="海鮮義大利麵"
+                             onerror="this.src='https://placehold.co/800x600/7A5438/FBF7F0?text=Seafood+Pasta'"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-orange text-white text-xs font-bold shadow-sm">人氣必點</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-bold text-lg text-coffee">海鮮義大利麵</h3>
+                            <span class="font-serif font-bold text-lg text-orange shrink-0">NT$ 340</span>
+                        </div>
+                        <p class="text-sm text-brown leading-relaxed">匯聚鮮蝦、透抽與貝類等豐富海味，拌炒入味且麵條Q彈，適合正餐時段與親友共享。</p>
+                    </div>
+                </article>
+
+                <!-- 丁丁丁骨豬排 -->
+                <article class="menu-item bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl border border-milktea/40 transition-all duration-300 flex flex-col" data-category="main">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+                             alt="丁丁丁骨豬排"
+                             onerror="this.src='https://placehold.co/800x600/4A3525/FBF7F0?text=Pork+Chop'"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-brown text-white text-xs font-medium">熱門主餐</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-bold text-lg text-coffee">丁丁丁骨豬排</h3>
+                            <span class="font-serif font-bold text-lg text-orange shrink-0">NT$ 360</span>
+                        </div>
+                        <p class="text-sm text-brown leading-relaxed">香煎丁骨豬排保留肉汁與雙重口感，表層微焦帶肉香，搭配配菜享用份量十足。</p>
+                    </div>
+                </article>
+
+                <!-- 黑糖舒芙蕾蓋奶茶 -->
+                <article class="menu-item bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl border border-milktea/40 transition-all duration-300 flex flex-col" data-category="drink">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80"
+                             alt="黑糖舒芙蕾蓋奶茶"
+                             onerror="this.src='https://placehold.co/800x600/D7C2A8/4A3525?text=Brown+Sugar+Milk+Tea'"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-coffee text-white text-xs font-medium">特色飲品</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-bold text-lg text-coffee">黑糖舒芙蕾蓋奶茶</h3>
+                            <span class="font-serif font-bold text-lg text-orange shrink-0">NT$ 165</span>
+                        </div>
+                        <p class="text-sm text-brown leading-relaxed">醇厚奶茶覆蓋輕盈如舒芙蕾般的綿密奶蓋與黑糖香氣，甜而不膩、層次豐富。</p>
+                    </div>
+                </article>
+
+                <!-- 焦糖海鹽奶蓋可可 -->
+                <article class="menu-item bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl border border-milktea/40 transition-all duration-300 flex flex-col" data-category="drink">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=800&q=80"
+                             alt="焦糖海鹽奶蓋可可"
+                             onerror="this.src='https://placehold.co/800x600/4A3525/FBF7F0?text=Caramel+Salt+Cocoa'"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-coffee text-white text-xs font-medium">特色飲品</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-bold text-lg text-coffee">焦糖海鹽奶蓋可可</h3>
+                            <span class="font-serif font-bold text-lg text-orange shrink-0">NT$ 160</span>
+                        </div>
+                        <p class="text-sm text-brown leading-relaxed">濃郁可可交織焦糖甜香與海鹽鹹奶蓋，鹹甜平衡順口，適合搭配甜點或午後放空。</p>
+                    </div>
+                </article>
+
+                <!-- 原味巴斯克乳酪蛋糕 -->
+                <article class="menu-item bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl border border-milktea/40 transition-all duration-300 flex flex-col" data-category="dessert">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1627834377411-8da5f4f09de8?auto=format&fit=crop&w=800&q=80"
+                             alt="原味巴斯克乳酪蛋糕"
+                             onerror="this.src='https://placehold.co/800x600/D97724/FBF7F0?text=Basque+Cake'"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-orange text-white text-xs font-medium">鬆餅甜點</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-bold text-lg text-coffee">原味巴斯克乳酪蛋糕</h3>
+                            <span class="font-serif font-bold text-lg text-orange shrink-0">NT$ 150</span>
+                        </div>
+                        <p class="text-sm text-brown leading-relaxed">焦香表層包覆綿密柔滑的乳酪內餡，奶香醇厚、入口即化，與黑咖啡或拿鐵相當契合。</p>
+                    </div>
+                </article>
+
+                <!-- 泮經典拿鐵 -->
+                <article class="menu-item bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl border border-milktea/40 transition-all duration-300 flex flex-col" data-category="drink">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80"
+                             alt="泮經典拿鐵"
+                             onerror="this.src='https://placehold.co/800x600/4A3525/FBF7F0?text=Classic+Latte'"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-coffee text-white text-xs font-medium">咖啡飲品</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-bold text-lg text-coffee">泮經典拿鐵</h3>
+                            <span class="font-serif font-bold text-lg text-orange shrink-0">NT$ 140</span>
+                        </div>
+                        <p class="text-sm text-brown leading-relaxed">香醇義式濃縮融入細緻鮮奶，風味溫潤平衡，早午餐或湖景午茶皆百搭。</p>
+                    </div>
+                </article>
+
+                <!-- 單品手沖咖啡 -->
+                <article class="menu-item bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl border border-milktea/40 transition-all duration-300 flex flex-col" data-category="drink">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80"
+                             alt="單品手沖咖啡"
+                             onerror="this.src='https://placehold.co/800x600/4A3525/FBF7F0?text=Hand+Drip'"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-coffee text-white text-xs font-medium">咖啡飲品</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-bold text-lg text-coffee">單品手沖咖啡</h3>
+                            <span class="font-serif font-bold text-lg text-orange shrink-0">NT$ 160</span>
+                        </div>
+                        <p class="text-sm text-brown leading-relaxed">精選風味豆款現點手沖，乾淨明亮、香氣細緻，伴隨蓮池潭景致慢慢品嚐。</p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 最新消息 -->
+    <section id="news" class="py-20 md:py-28 bg-white border-t border-milktea/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <p class="text-orange font-medium tracking-[0.2em] text-sm uppercase mb-3">Latest News</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coffee mb-4">最新消息</h2>
+                <p class="text-brown text-sm sm:text-base">了解泮咖啡的營業資訊、聚餐與午茶搭配推薦。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <article class="bg-cream rounded-3xl overflow-hidden shadow-md border border-milktea/40 flex flex-col">
+                    <div class="aspect-[16/10] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80"
+                             alt="湖畔午茶鬆餅與蓋奶茶搭配"
+                             onerror="this.src='https://placehold.co/800x500/D97724/FBF7F0?text=Afternoon+Tea'"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="px-2.5 py-0.5 rounded-full bg-orange/15 text-orange text-xs font-bold">午茶推薦</span>
+                            <span class="text-xs text-brown">14:00 - 17:00</span>
+                        </div>
+                        <h3 class="font-serif font-bold text-xl text-coffee mb-2">午茶鬆餅＋蓋奶茶悠閒組</h3>
+                        <p class="text-sm text-brown leading-relaxed">點選泮黃金乳酪鬆餅加蜂蜜或巴斯克蛋糕，搭配黑糖舒芙蕾蓋奶茶或焦糖海鹽奶蓋可可，飲品折抵 NT$ 30。</p>
+                    </div>
+                </article>
+
+                <article class="bg-cream rounded-3xl overflow-hidden shadow-md border border-milktea/40 flex flex-col">
+                    <div class="aspect-[16/10] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=800&q=80"
+                             alt="多人聚餐主餐與飲品組合"
+                             onerror="this.src='https://placehold.co/800x500/7A5438/FBF7F0?text=Gathering+Set'"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="px-2.5 py-0.5 rounded-full bg-brown/15 text-brown text-xs font-bold">聚餐分享</span>
+                            <span class="text-xs text-brown">每日 11:00 - 20:00</span>
+                        </div>
+                        <h3 class="font-serif font-bold text-xl text-coffee mb-2">主餐升級飲品超值方案</h3>
+                        <p class="text-sm text-brown leading-relaxed">任選爐烤松阪豬鑄鐵鍋烘蛋、丁丁丁骨豬排或海鮮義大利麵，加價 NT$ 89 即可搭配指定咖啡或茶飲。</p>
+                    </div>
+                </article>
+
+                <article class="bg-cream rounded-3xl overflow-hidden shadow-md border border-milktea/40 flex flex-col">
+                    <div class="aspect-[16/10] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80"
+                             alt="蓮池潭一日遊與元帝廟停車資訊"
+                             onerror="this.src='https://placehold.co/800x500/4A3525/FBF7F0?text=Lotus+Pond+Guide'"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="px-2.5 py-0.5 rounded-full bg-coffee/15 text-coffee text-xs font-bold">貼心提醒</span>
+                            <span class="text-xs text-brown">不另收服務費</span>
+                        </div>
+                        <h3 class="font-serif font-bold text-xl text-coffee mb-2">蓮池潭順遊與停車指引</h3>
+                        <p class="text-sm text-brown leading-relaxed">全館不另收服務費、平均每人消費 $200–400；開車或騎車前往可停放鄰近元帝廟停車場，步行即可抵達。</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 聯絡與交通資訊及頁尾 -->
+    <footer id="contact" class="bg-coffee text-cream pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-milktea/20">
+                <div class="lg:col-span-4">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-full bg-orange text-white flex items-center justify-center">
+                            <i class="fa-solid fa-mug-hot"></i>
+                        </div>
+                        <div>
+                            <span class="font-serif font-bold text-xl tracking-wide block leading-tight">泮咖啡 PAN COFFEE</span>
+                            <span class="text-xs text-milktea tracking-wider">高雄左營蓮池潭畔純白湖景咖啡館</span>
+                        </div>
+                    </div>
+                    <p class="text-milktea/90 text-sm leading-relaxed max-w-sm mb-5">
+                        純白工業風建築與四面落地窗望向蓮池潭水色，不另收服務費，提供豐富的早午餐、主餐、鬆餅與特調飲品。
+                    </p>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-sm text-cream">
+                        <i class="fa-solid fa-star text-orange-light"></i>
+                        <span class="font-bold">4.5 星好評</span>
+                        <span class="text-milktea">（逾 3,700 則評論）</span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-5">
+                    <h3 class="font-serif font-bold text-lg text-cream">店家資訊與停車</h3>
+                    <ul class="space-y-4 text-sm text-milktea">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-orange mt-1 w-4 text-center"></i>
+                            <span>813高雄市左營區中南里蓮潭路176號</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-orange w-4 text-center"></i>
+                            <span>07 585 6868</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-regular fa-clock text-orange w-4 text-center"></i>
+                            <span>每日 11:00 - 20:00 營業</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-wallet text-orange w-4 text-center"></i>
+                            <span>平均每人消費 $200-400・不另收服務費</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-square-parking text-orange mt-1 w-4 text-center"></i>
+                            <span>停車資訊：汽機車可停放鄰近元帝廟停車場</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-3 space-y-5">
+                    <h3 class="font-serif font-bold text-lg text-cream">快速導覽</h3>
+                    <ul class="space-y-3 text-sm text-milktea">
+                        <li><a href="#home" class="hover:text-orange transition-colors">首頁</a></li>
+                        <li><a href="#about" class="hover:text-orange transition-colors">品牌介紹</a></li>
+                        <li><a href="#gallery" class="hover:text-orange transition-colors">湖景空間</a></li>
+                        <li><a href="#menu" class="hover:text-orange transition-colors">菜單精選</a></li>
+                        <li><a href="#news" class="hover:text-orange transition-colors">最新消息</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-xs text-milktea/75">
+                <p>© 2026 泮咖啡 PAN COFFEE. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox 燈箱預覽彈窗 -->
+    <div id="lightbox" class="hidden fixed inset-0 z-[100] bg-coffee/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <button id="lightbox-close" type="button" aria-label="關閉預覽" class="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/15 hover:bg-orange text-white flex items-center justify-center text-2xl transition-colors">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="max-w-4xl w-full animate-lightbox">
+            <img id="lightbox-img" src="" alt="放大預覽" class="w-full max-h-[75vh] object-contain rounded-2xl shadow-2xl mx-auto">
+            <p id="lightbox-caption" class="text-cream text-center text-sm sm:text-base mt-4 font-light"></p>
+        </div>
+    </div>
+
+    <!-- JavaScript 互動功能 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIconOpen = document.getElementById('menu-icon-open');
+            const menuIconClose = document.getElementById('menu-icon-close');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMobileMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden');
+                menuIconOpen.classList.toggle('hidden', isHidden);
+                menuIconClose.classList.toggle('hidden', !isHidden);
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+                });
+            });
+
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const menuItems = document.querySelectorAll('.menu-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-coffee', 'text-white', 'shadow-md');
+                        b.classList.add('bg-white', 'text-coffee', 'border', 'border-milktea');
+                    });
+                    btn.classList.remove('bg-white', 'text-coffee', 'border', 'border-milktea');
+                    btn.classList.add('bg-coffee', 'text-white', 'shadow-md');
+
+                    menuItems.forEach(item => {
+                        const category = item.getAttribute('data-category');
+                        if (filterValue === 'all' || category === filterValue) {
+                            item.classList.remove('hidden');
+                        } else {
+                            item.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const lightboxClose = document.getElementById('lightbox-close');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            galleryItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const img = item.querySelector('img');
+                    lightboxImg.src = img.src;
+                    lightboxCaption.textContent = item.getAttribute('data-caption') || '';
+                    lightbox.classList.remove('hidden');
+                    document.body.classList.add('overflow-hidden');
+                });
+            });
+
+            function closeLightbox() {
+                lightbox.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }
+
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+                    closeLightbox();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
